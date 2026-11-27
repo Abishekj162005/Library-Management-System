@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="top-row">
+    <div>
+        <h1>Library Reports</h1>
+        <p>Summary of current library data.</p>
+    </div>
+</div>
+
+<section class="card-grid">
+    <div class="stat-card"><h3>{{ stats.users }}</h3><p>Users</p></div>
+    <div class="stat-card"><h3>{{ stats.books }}</h3><p>Total Books</p></div>
+    <div class="stat-card"><h3>{{ stats.available }}</h3><p>Available Books</p></div>
+    <div class="stat-card"><h3>{{ stats.borrowed }}</h3><p>Borrowed Books</p></div>
+    <div class="stat-card"><h3>{{ stats.loans }}</h3><p>Total Loans</p></div>
+    <div class="stat-card"><h3>{{ stats.returned }}</h3><p>Returned Loans</p></div>
+</section>
+{% endblock %}

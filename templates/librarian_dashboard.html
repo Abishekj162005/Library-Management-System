@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Librarian Dashboard{% endblock %}
+{% block content %}
+<div class="top-row">
+    <div>
+        <h1>Librarian Dashboard</h1>
+        <p>Manage books, borrowing and returns.</p>
+    </div>
+    <a class="btn primary" href="{{ url_for('add_book') }}">+ Add Book</a>
+</div>
+
+<section class="card-grid">
+    <div class="stat-card"><h3>{{ total }}</h3><p>Total Books</p></div>
+    <div class="stat-card"><h3>{{ available }}</h3><p>Available</p></div>
+    <div class="stat-card"><h3>{{ borrowed }}</h3><p>Borrowed</p></div>
+</section>
+
+<div class="quick-links">
+    <a class="panel link-card" href="{{ url_for('manage_books') }}">📚 Manage Books</a>
+    <a class="panel link-card" href="{{ url_for('manage_loans') }}">🔄 Borrow / Return Records</a>
+</div>
+
+<div class="panel">
+    <h2>Recent Loans</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Book</th><th>User</th><th>Borrowed At</th><th>Status</th></tr></thead>
+            <tbody>
+            {% for loan in recent_loans %}
+                <tr>
+                    <td>{{ loan.title }}</td>
+                    <td>{{ loan.username }}</td>
+                    <td>{{ loan.borrowed_at }}</td>
+                    <td><span class="badge {{ loan.status }}">{{ loan.status|title }}</span></td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4">No loan records yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

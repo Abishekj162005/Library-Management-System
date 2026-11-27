@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if book else 'Add' }} Book{% endblock %}
+{% block content %}
+<div class="panel form-panel">
+    <h1>{{ 'Edit' if book else 'Add' }} Book</h1>
+    <form method="POST">
+        <div class="input-group">
+            <label>Title</label>
+            <input name="title" value="{{ book.title if book else '' }}" required>
+        </div>
+        <div class="input-group">
+            <label>Author</label>
+            <input name="author" value="{{ book.author if book else '' }}" required>
+        </div>
+        <div class="input-group">
+            <label>ISBN</label>
+            <input name="isbn" value="{{ book.isbn if book else '' }}" required>
+        </div>
+        <div class="form-actions">
+            <button class="btn primary" type="submit">Save Book</button>
+            <a class="btn secondary" href="{{ url_for('manage_books') }}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

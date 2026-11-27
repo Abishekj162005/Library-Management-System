@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Loan Records{% endblock %}
+{% block content %}
+<div class="top-row">
+    <div>
+        <h1>Borrow / Return Records</h1>
+        <p>Monitor all library borrowing transactions.</p>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>ID</th><th>Book</th><th>User</th><th>Borrowed</th><th>Returned</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+            {% for loan in loans %}
+                <tr>
+                    <td>{{ loan.id }}</td>
+                    <td>{{ loan.title }}</td>
+                    <td>{{ loan.username }}</td>
+                    <td>{{ loan.borrowed_at }}</td>
+                    <td>{{ loan.returned_at or '—' }}</td>
+                    <td><span class="badge {{ loan.status }}">{{ loan.status|title }}</span></td>
+                    <td>
+                        {% if loan.status == 'borrowed' %}
+                        <form method="POST" action="{{ url_for('librarian_return', loan_id=loan.id) }}">
+                            <button class="btn success small" type="submit">Mark Return</button>
+                        </form>
+                        {% else %}—{% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="7">No loan records.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

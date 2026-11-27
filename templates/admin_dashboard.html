@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="top-row">
+    <div>
+        <h1>Admin Dashboard</h1>
+        <p>Monitor users, books and system activity.</p>
+    </div>
+</div>
+
+<section class="card-grid">
+    <div class="stat-card"><h3>{{ user_count }}</h3><p>Total Users</p></div>
+    <div class="stat-card"><h3>{{ book_count }}</h3><p>Total Books</p></div>
+    <div class="stat-card"><h3>{{ borrowed_count }}</h3><p>Currently Borrowed</p></div>
+    <div class="stat-card"><h3>{{ loan_count }}</h3><p>Total Loan Records</p></div>
+</section>
+
+<div class="quick-links">
+    <a class="panel link-card" href="{{ url_for('manage_users') }}">👥 Manage Users</a>
+    <a class="panel link-card" href="{{ url_for('reports') }}">📊 Reports</a>
+</div>
+{% endblock %}

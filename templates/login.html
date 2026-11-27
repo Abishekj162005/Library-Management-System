@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo">📚</div>
+            <h1>Library Management System</h1>
+            <p class="subtitle">Welcome back! Please login to continue.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('login') }}" method="POST">
+                <div class="input-group">
+                          <label for="username">Username</label>
+                    <input type="text" id="username" name="username"
+                              placeholder="Enter your username" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <div class="demo-box">
+                <strong>Demo accounts</strong>
+                <div>User: <b>user</b> / <b>user123</b></div>
+                <div>Librarian: <b>librarian</b> / <b>lib123</b></div>
+                <div>Admin: <b>admin</b> / <b>admin123</b></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

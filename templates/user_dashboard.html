@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}User Dashboard{% endblock %}
+{% block content %}
+<div class="top-row">
+    <div>
+        <h1>User Dashboard</h1>
+        <p>Search, borrow and return library books.</p>
+    </div>
+</div>
+
+<section class="card-grid">
+    <div class="stat-card"><h3>{{ books|length }}</h3><p>Books shown</p></div>
+    <div class="stat-card"><h3>{{ loans|selectattr('status', 'equalto', 'borrowed')|list|length }}</h3><p>My active books</p></div>
+    <div class="stat-card"><h3>{{ loans|length }}</h3><p>Total loan records</p></div>
+</section>
+
+<div class="panel">
+    <h2>Available Books</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>ISBN</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+            {% for book in books %}
+                <tr>
+                    <td>{{ book.id }}</td>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.isbn }}</td>
+                    <td><span class="badge {{ book.status }}">{{ book.status|title }}</span></td>
+                    <td>
+                        {% if book.status == 'available' %}
+                        <form method="POST" action="{{ url_for('borrow_book', book_id=book.id) }}">
+                            <button class="btn primary small" type="submit">Borrow</button>
+                        </form>
+                        {% else %}—{% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6">No books available.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>My Borrowing History</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Book</th><th>Borrowed At</th><th>Returned At</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+            {% for loan in loans %}
+                <tr>
+                    <td>{{ loan.title }}</td>
+                    <td>{{ loan.borrowed_at }}</td>
+                    <td>{{ loan.returned_at or '—' }}</td>
+                    <td><span class="badge {{ loan.status }}">{{ loan.status|title }}</span></td>
+                    <td>
+                        {% if loan.status == 'borrowed' %}
+                        <form method="POST" action="{{ url_for('return_book', loan_id=loan.id) }}">
+                            <button class="btn success small" type="submit">Return</button>
+                        </form>
+                        {% else %}—{% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
